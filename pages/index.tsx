@@ -6,12 +6,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
-// ========== PROJECTS WITH MAP IMAGES & REPORT LINKS ==========
+// ========== PROJECTS (with corrected title) ==========
 const projects = [
   {
-    title: "Processing 45 Million Elevation Points from LiDAR DEM",
+    title: "Processing 45 Million Elevation Points from DTM",
     description:
-      "Processed a 0.5m resolution DEM containing over 150 million pixels and extracted 45 million valid elevation points using Python, GDAL, and Rasterio.",
+      "Processed a 0.5m resolution DEM containing over 150 million pixels and extracted 45 million valid elevation points using Python, GDAL, and Rasterio. Implemented tiling, parallel processing, and optimized I/O to achieve full workflow execution in under 15 minutes.",
     mapImage: "/images/DTM.jpg",
     reportLink: "/Projects/DTM-Points-Extraction.pdf",
   },
@@ -59,7 +59,7 @@ const projects = [
   },
 ];
 
-// ========== EXPERIENCE, EDUCATION, CERTIFICATIONS (unchanged) ==========
+// ========== EXPERIENCE (unchanged) ==========
 const experiences = [
   {
     role: "Surveyor (Crew Chief Surveyor)",
@@ -144,117 +144,122 @@ const itemVariants = {
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
-      {/* HERO SECTION */}
-      <section className="px-4 py-16 md:py-24 text-center bg-gradient-to-r from-blue-900 to-blue-700 text-white">
-        <motion.h1
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-6xl font-bold"
-        >
-          📘 GIS & SPATIAL ANALYSIS
-        </motion.h1>
-        <p className="mt-4 text-2xl md:text-3xl font-semibold">Dobe Oji</p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      {/* HERO SECTION with glass effect */}
+      <section className="relative px-4 py-20 md:py-28 text-center overflow-hidden">
+        <div className="absolute inset-0 bg-black/30 backdrop-blur-3xl"></div>
+        <div className="relative z-10">
+          <motion.h1
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-white via-blue-200 to-cyan-200 bg-clip-text text-transparent"
+          >
+            📘 GIS & SPATIAL ANALYSIS
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-4 text-2xl md:text-3xl font-semibold text-white drop-shadow-lg"
+          >
+            Dobe Oji
+          </motion.p>
+        </div>
       </section>
 
-      {/* ABOUT ME SECTION */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="container mx-auto px-4 py-12"
-      >
-        <div className="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8">
-          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">🧑‍💼 ABOUT ME</h2>
-          <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+      {/* MAIN CONTENT - glassmorphic container */}
+      <main className="container mx-auto px-4 py-12 space-y-20 relative z-10">
+        {/* ABOUT ME SECTION - enhanced */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
+        >
+          <h2 className="text-3xl font-bold mb-4 text-white drop-shadow">🧑‍💼 ABOUT ME</h2>
+          <p className="text-gray-100 leading-relaxed">
             I am a professional Surveyor and GIS Specialist with over 7 years of experience in geospatial data acquisition, spatial analysis, and mapping across engineering, environmental, and security-related domains.
           </p>
-          <p className="mt-3 text-gray-700 dark:text-gray-300">
+          <p className="mt-3 text-gray-100">
             My expertise spans:
           </p>
-          <ul className="list-disc list-inside mt-2 space-y-1 text-gray-700 dark:text-gray-300 ml-4">
+          <ul className="list-disc list-inside mt-2 space-y-1 text-gray-100 ml-4">
             <li>Geographic Information Systems (GIS)</li>
             <li>Remote Sensing</li>
             <li>Spatial Data Analysis</li>
             <li>Surveying and Geoinformatics</li>
           </ul>
-          <p className="mt-3 text-gray-700 dark:text-gray-300">
+          <p className="mt-3 text-gray-100">
             I have worked on large-scale projects involving data collection, processing, and analysis, including supervising field operations and developing geospatial solutions for decision-making.
           </p>
-          <p className="mt-3 text-gray-700 dark:text-gray-300">
+          <p className="mt-3 text-gray-100">
             In addition, I am a published academic author, having co-authored a research paper titled:
           </p>
-          <p className="mt-2 italic text-gray-800 dark:text-gray-200 font-medium">
+          <p className="mt-2 italic text-white font-medium">
             “Development of Road Network GIS for Urban Safety and Security in Awka, Anambra State”
           </p>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-200">
             Published in the International Journal of Research and Innovation in Applied Science (March 2026)
           </p>
-          <p className="mt-3 text-gray-700 dark:text-gray-300">
+          <p className="mt-3 text-gray-100">
             My research and professional experience reflect a strong interest in applying geospatial technologies to solve real-world challenges in urban planning, security, and infrastructure development.
           </p>
-        </div>
-      </motion.section>
+        </motion.section>
 
-      {/* TECHNICAL SKILLS SECTION */}
-      <motion.section
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={containerVariants}
-        className="container mx-auto px-4 pb-12"
-      >
-        <div className="max-w-5xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8">
-          <h2 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">🧠 TECHNICAL SKILLS</h2>
+        {/* TECHNICAL SKILLS - glass card */}
+        <motion.section
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
+        >
+          <h2 className="text-3xl font-bold mb-6 text-white">🧠 TECHNICAL SKILLS</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mb-3">GIS & Spatial Analysis</h3>
-              <ul className="space-y-1 text-gray-700 dark:text-gray-300">
+              <h3 className="text-xl font-semibold text-cyan-300 mb-3">GIS & Spatial Analysis</h3>
+              <ul className="space-y-1 text-gray-100">
                 <li>✓ ArcGIS Pro</li>
                 <li>✓ QGIS</li>
                 <li>✓ Spatial Analyst</li>
               </ul>
-              <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mt-4 mb-3">Programming & Data</h3>
-              <ul className="space-y-1 text-gray-700 dark:text-gray-300">
+              <h3 className="text-xl font-semibold text-cyan-300 mt-4 mb-3">Programming & Data</h3>
+              <ul className="space-y-1 text-gray-100">
                 <li>✓ Python (GIS automation and analysis)</li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mb-3">Surveying & Engineering Tools</h3>
-              <ul className="space-y-1 text-gray-700 dark:text-gray-300">
+              <h3 className="text-xl font-semibold text-cyan-300 mb-3">Surveying & Engineering Tools</h3>
+              <ul className="space-y-1 text-gray-100">
                 <li>✓ GNSS / Total Station</li>
                 <li>✓ AutoCAD / Civil 3D</li>
                 <li>✓ Trimble Business Center</li>
                 <li>✓ Leica Infinity</li>
               </ul>
-              <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mt-4 mb-3">Other Tools</h3>
-              <ul className="space-y-1 text-gray-700 dark:text-gray-300">
+              <h3 className="text-xl font-semibold text-cyan-300 mt-4 mb-3">Other Tools</h3>
+              <ul className="space-y-1 text-gray-100">
                 <li>✓ Global Mapper</li>
                 <li>✓ Google Earth</li>
                 <li>✓ Microsoft Office Suite</li>
               </ul>
             </div>
           </div>
-        </div>
-      </motion.section>
+        </motion.section>
 
-      {/* PROJECTS SECTION WITH TWO BUTTONS */}
-      <main className="flex-grow container mx-auto px-4 pb-16 space-y-20">
+        {/* PROJECTS GRID - enhanced cards */}
         <motion.section
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           variants={containerVariants}
         >
-          <h2 className="text-3xl font-bold text-center mb-10 text-gray-900 dark:text-white">
-            Featured Projects
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="text-3xl font-bold text-center mb-10 text-white">Featured Projects</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project, idx) => (
               <motion.div key={idx} variants={itemVariants}>
-                <Card className="h-full flex flex-col shadow-lg rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform dark:bg-gray-800">
-                  <div className="relative w-full h-48 bg-gray-200 dark:bg-gray-700">
+                <Card className="h-full flex flex-col bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] border border-white/30">
+                  <div className="relative w-full h-48 bg-gray-200">
                     <Image
                       src={project.mapImage}
                       alt={`Map for ${project.title}`}
@@ -267,19 +272,17 @@ export default function Portfolio() {
                     />
                   </div>
                   <CardContent className="p-5 flex flex-col flex-grow">
-                    <h3 className="text-xl font-semibold dark:text-white">{project.title}</h3>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{project.title}</h3>
                     <p className="text-sm text-gray-600 dark:text-gray-300 mt-2 flex-grow">
                       {project.description}
                     </p>
                     <div className="flex gap-2 mt-4">
-                      {/* View Map button - opens image in new tab */}
-                      <Button asChild variant="outline" className="flex-1">
+                      <Button asChild variant="outline" className="flex-1 border-blue-500 text-blue-700 hover:bg-blue-50">
                         <a href={project.mapImage} target="_blank" rel="noopener noreferrer">
                           🗺️ View Map
                         </a>
                       </Button>
-                      {/* View Report button - opens PDF or DOI */}
-                      <Button asChild className="flex-1">
+                      <Button asChild className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700">
                         <a href={project.reportLink} target="_blank" rel="noopener noreferrer">
                           📄 View Report
                         </a>
@@ -292,38 +295,36 @@ export default function Portfolio() {
           </div>
         </motion.section>
 
-        {/* PUBLICATION SECTION (unchanged) */}
+        {/* PUBLICATION SECTION - glass */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8"
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-            Publication
-          </h2>
-          <div className="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-700/50 p-6 rounded-xl border dark:border-gray-600">
-            <h3 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-3xl font-bold text-center mb-8 text-white">Publication</h2>
+          <div className="max-w-4xl mx-auto bg-gray-800/50 p-6 rounded-xl border border-white/20">
+            <h3 className="text-xl md:text-2xl font-semibold text-white">
               Development of Road Network GIS for Urban Safety and Security in Awka, Anambra State
             </h3>
-            <p className="mt-2 text-gray-700 dark:text-gray-300">
+            <p className="mt-2 text-gray-200">
               <strong>Authors:</strong> Adeboboye, A. J., Oji Dobe Okpa, Atoki L.O.
             </p>
-            <p className="text-gray-700 dark:text-gray-300">
+            <p className="text-gray-200">
               Department of Surveying & Geoinformatics, Nnamdi Azikiwe University
             </p>
-            <p className="mt-1 text-gray-700 dark:text-gray-300">
+            <p className="mt-1 text-gray-200">
               <strong>Published:</strong> April 2026
             </p>
-            <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p className="mt-4 text-gray-100 leading-relaxed">
               This study developed a GIS-based road network model to enhance urban safety and emergency
               response in Awka, Nigeria. Using ArcGIS network analysis (Service Area, Closest Facility),
               the research identified gaps in police coverage and optimized emergency routes. Results
               revealed underserved areas like Ifite, Okpuno, and Ngozika Estate.
             </p>
             <div className="mt-6">
-              <Button asChild>
+              <Button asChild className="bg-gradient-to-r from-blue-600 to-cyan-600">
                 <a
                   href="https://doi.org/10.51584/IJRIAS.2026.11030042"
                   target="_blank"
@@ -336,28 +337,24 @@ export default function Portfolio() {
           </div>
         </motion.section>
 
-        {/* EXPERIENCE SECTION (unchanged) */}
+        {/* EXPERIENCE, EDUCATION, CERTIFICATIONS - same glass style */}
         <motion.section
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           variants={containerVariants}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8"
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-            Professional Experience
-          </h2>
+          <h2 className="text-3xl font-bold text-center mb-8 text-white">Professional Experience</h2>
           <div className="space-y-8">
             {experiences.map((exp, idx) => (
-              <motion.div key={idx} variants={itemVariants} className="border-b dark:border-gray-700 pb-6 last:border-0">
+              <motion.div key={idx} variants={itemVariants} className="border-b border-white/20 pb-6 last:border-0">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    {exp.role} – {exp.company}
-                  </h3>
-                  <span className="text-sm text-gray-500 dark:text-gray-400">{exp.period}</span>
+                  <h3 className="text-xl font-semibold text-white">{exp.role} – {exp.company}</h3>
+                  <span className="text-sm text-gray-300">{exp.period}</span>
                 </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{exp.location}</p>
-                <ul className="mt-3 list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+                <p className="text-sm text-gray-200 mt-1">{exp.location}</p>
+                <ul className="mt-3 list-disc list-inside space-y-1 text-gray-200">
                   {exp.achievements.map((item, i) => (
                     <li key={i} className="text-sm">{item}</li>
                   ))}
@@ -367,81 +364,75 @@ export default function Portfolio() {
           </div>
         </motion.section>
 
-        {/* EDUCATION SECTION (unchanged) */}
         <motion.section
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           variants={containerVariants}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8"
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
-            Education
-          </h2>
+          <h2 className="text-3xl font-bold text-center mb-8 text-white">Education</h2>
           <div className="space-y-6">
             {education.map((edu, idx) => (
-              <motion.div key={idx} variants={itemVariants} className="border-b dark:border-gray-700 pb-5 last:border-0">
+              <motion.div key={idx} variants={itemVariants} className="border-b border-white/20 pb-5 last:border-0">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{edu.degree}</h3>
-                  <span className="text-sm text-gray-500 dark:text-gray-400">{edu.period}</span>
+                  <h3 className="text-xl font-semibold text-white">{edu.degree}</h3>
+                  <span className="text-sm text-gray-300">{edu.period}</span>
                 </div>
-                <p className="text-gray-700 dark:text-gray-300">{edu.institution}</p>
-                {edu.grade && <p className="text-sm text-gray-600 dark:text-gray-400">Grade: {edu.grade}</p>}
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                <p className="text-gray-200">{edu.institution}</p>
+                {edu.grade && <p className="text-sm text-gray-300">Grade: {edu.grade}</p>}
+                <p className="text-sm text-gray-300 mt-1">
                   <strong>Thesis:</strong> {edu.thesis}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">EQF Level: {edu.level}</p>
+                <p className="text-xs text-gray-400">EQF Level: {edu.level}</p>
               </motion.div>
             ))}
           </div>
         </motion.section>
 
-        {/* CERTIFICATIONS SECTION (unchanged) */}
         <motion.section
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
           variants={containerVariants}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-8"
+          className="backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-6 md:p-8"
         >
-          <h2 className="text-3xl font-bold text-center mb-6 text-gray-900 dark:text-white">
-            Certifications
-          </h2>
+          <h2 className="text-3xl font-bold text-center mb-6 text-white">Certifications</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
             {certifications.map((cert, idx) => (
               <motion.div
                 key={idx}
                 variants={itemVariants}
-                className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg text-center"
+                className="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm"
               >
-                <p className="font-medium text-gray-900 dark:text-white">{cert.name}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{cert.date}</p>
+                <p className="font-medium text-white">{cert.name}</p>
+                <p className="text-sm text-gray-200">{cert.date}</p>
               </motion.div>
             ))}
           </div>
         </motion.section>
 
-        {/* CONTACT SECTION (unchanged) */}
+        {/* CONTACT SECTION */}
         <motion.section
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8"
+          className="text-center backdrop-blur-md bg-white/10 dark:bg-gray-900/50 rounded-3xl shadow-2xl border border-white/20 p-8"
         >
-          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Let’s Connect</h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
+          <h2 className="text-3xl font-bold mb-4 text-white">Let’s Connect</h2>
+          <p className="text-gray-200 mb-6">
             I’m actively seeking opportunities to apply geospatial data science and GIS for impact.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild variant="default">
+            <Button asChild variant="default" className="bg-gradient-to-r from-blue-600 to-cyan-600">
               <a href="mailto:dobeoji@gmail.com">Email Me</a>
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="border-white text-white hover:bg-white/20">
               <a href="https://www.linkedin.com/in/dobe-oji-b79023140/" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="border-white text-white hover:bg-white/20">
               <a href="https://github.com/dobeoji-coder/Dobs.git" target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
@@ -450,8 +441,7 @@ export default function Portfolio() {
         </motion.section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="text-center py-6 text-gray-500 dark:text-gray-400 border-t dark:border-gray-800">
+      <footer className="text-center py-6 text-gray-300 border-t border-white/20 backdrop-blur-sm">
         <p>© {new Date().getFullYear()} Dobe Oji | GIS Portfolio</p>
       </footer>
     </div>
